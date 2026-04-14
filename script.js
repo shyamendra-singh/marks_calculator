@@ -19,6 +19,10 @@ const questionCardTemplate = document.getElementById("questionCardTemplate");
 const tabButtons = document.querySelectorAll(".tab-btn");
 const modePanels = document.querySelectorAll(".mode-panel");
 const bulkButtons = document.querySelectorAll("[data-bulk]");
+const settingsToggle = document.getElementById("settingsToggle");
+const settingsPanel = document.getElementById("settingsPanel");
+const settingsClose = document.getElementById("settingsClose");
+const settingsBackdrop = document.getElementById("settingsBackdrop");
 
 const appState = {
   questionCount: 120,
@@ -27,6 +31,7 @@ const appState = {
   negativePerQuestion: (100 / 120) * NEGATIVE_RATIO,
   questionStatuses: [],
   currentMode: "quick",
+  settingsOpen: false,
 };
 
 function roundToTwo(value) {
@@ -189,6 +194,13 @@ function calculateFromQuickInput() {
   });
 }
 
+function setSettingsOpen(isOpen) {
+  appState.settingsOpen = isOpen;
+  settingsPanel.hidden = !isOpen;
+  settingsBackdrop.hidden = !isOpen;
+  settingsToggle.setAttribute("aria-expanded", String(isOpen));
+}
+
 function switchMode(mode) {
   appState.currentMode = mode;
 
@@ -226,6 +238,7 @@ configForm.addEventListener("submit", (event) => {
   updateDerivedValues();
   rebuildDetailedState();
   calculateFromQuickInput();
+  setSettingsOpen(false);
 });
 
 quickForm.addEventListener("submit", (event) => {
@@ -251,6 +264,24 @@ bulkButtons.forEach((button) => {
 
 tabButtons.forEach((button) => {
   button.addEventListener("click", () => switchMode(button.dataset.mode));
+});
+
+settingsToggle.addEventListener("click", () => {
+  setSettingsOpen(!appState.settingsOpen);
+});
+
+settingsClose.addEventListener("click", () => {
+  setSettingsOpen(false);
+});
+
+settingsBackdrop.addEventListener("click", () => {
+  setSettingsOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && appState.settingsOpen) {
+    setSettingsOpen(false);
+  }
 });
 
 updateDerivedValues();
