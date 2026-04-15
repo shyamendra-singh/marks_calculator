@@ -1,11 +1,11 @@
 :root {
-  --bg: #fef6ec;
-  --bg-accent: #ffe0e9;
-  --surface: rgba(255, 255, 255, 0.74);
-  --surface-strong: #fff9ff;
-  --border: rgba(92, 73, 126, 0.12);
-  --text: #2c2140;
-  --muted: #695d7f;
+  --bg: #0b1020;
+  --bg-accent: #101832;
+  --surface: rgba(16, 24, 50, 0.74);
+  --surface-strong: rgba(24, 34, 66, 0.9);
+  --border: rgba(169, 186, 255, 0.18);
+  --text: #edf2ff;
+  --muted: #b0bddf;
   --primary: #ff6f91;
   --primary-deep: #7b61ff;
   --accent-gold: #ffb84d;
@@ -13,7 +13,7 @@
   --correct: #18a874;
   --incorrect: #ff5f6d;
   --skipped: #8c7cab;
-  --shadow: 0 24px 80px rgba(101, 78, 146, 0.18);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -33,11 +33,11 @@ body {
   font-family: "Segoe UI", "Inter", "Arial", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.96), transparent 28%),
-    radial-gradient(circle at 20% 20%, rgba(89, 216, 255, 0.2), transparent 24%),
-    radial-gradient(circle at 82% 16%, rgba(255, 111, 145, 0.2), transparent 20%),
-    radial-gradient(circle at bottom right, rgba(123, 97, 255, 0.2), transparent 25%),
-    linear-gradient(135deg, var(--bg) 0%, #fff5d8 46%, var(--bg-accent) 100%);
+    radial-gradient(circle at top left, rgba(89, 216, 255, 0.09), transparent 28%),
+    radial-gradient(circle at 20% 20%, rgba(89, 216, 255, 0.14), transparent 24%),
+    radial-gradient(circle at 82% 16%, rgba(255, 111, 145, 0.14), transparent 20%),
+    radial-gradient(circle at bottom right, rgba(123, 97, 255, 0.22), transparent 25%),
+    linear-gradient(135deg, var(--bg) 0%, #0d1327 46%, var(--bg-accent) 100%);
 }
 
 body::before,
@@ -124,9 +124,9 @@ input {
   gap: 10px;
   padding: 12px 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(245, 241, 255, 0.92));
-  border: 1px solid rgba(123, 97, 255, 0.16);
-  box-shadow: 0 14px 30px rgba(106, 92, 182, 0.16);
+  background: linear-gradient(135deg, rgba(22, 32, 62, 0.94), rgba(18, 27, 53, 0.92));
+  border: 1px solid rgba(169, 186, 255, 0.24);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
   color: var(--text);
 }
 
@@ -147,8 +147,8 @@ input {
   width: min(420px, calc(100vw - 24px));
   padding: 22px;
   border-radius: 24px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(250, 245, 255, 0.94));
-  border: 1px solid rgba(123, 97, 255, 0.14);
+  background: linear-gradient(145deg, rgba(20, 30, 59, 0.95), rgba(16, 24, 50, 0.94));
+  border: 1px solid rgba(169, 186, 255, 0.2);
   backdrop-filter: blur(18px);
   box-shadow: 0 28px 60px rgba(106, 92, 182, 0.24);
 }
@@ -169,8 +169,8 @@ input {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(123, 97, 255, 0.14);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(169, 186, 255, 0.2);
+  background: rgba(16, 24, 50, 0.9);
   color: var(--text);
   cursor: pointer;
 }
@@ -179,7 +179,7 @@ input {
   position: fixed;
   inset: 0;
   z-index: 35;
-  background: rgba(44, 33, 64, 0.18);
+  background: rgba(3, 6, 16, 0.55);
   backdrop-filter: blur(4px);
 }
 
@@ -220,8 +220,8 @@ input {
 
 .field input {
   width: 100%;
-  border: 1px solid rgba(123, 97, 255, 0.16);
-  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(169, 186, 255, 0.24);
+  background: rgba(13, 20, 43, 0.9);
   color: var(--text);
   border-radius: var(--radius-md);
   padding: 15px 16px;
@@ -246,8 +246,8 @@ input {
 .summary-grid article {
   padding: 18px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(245, 241, 255, 0.72));
-  border: 1px solid rgba(123, 97, 255, 0.1);
+  background: linear-gradient(135deg, rgba(20, 30, 59, 0.86), rgba(14, 22, 46, 0.82));
+  border: 1px solid rgba(169, 186, 255, 0.16);
 }
 
 .info-strip strong,
@@ -282,8 +282,8 @@ input {
 
 .secondary-btn {
   color: var(--text);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 244, 222, 0.9));
-  border: 1px solid rgba(255, 184, 77, 0.24);
+  background: linear-gradient(135deg, rgba(26, 38, 73, 0.96), rgba(18, 27, 54, 0.94));
+  border: 1px solid rgba(255, 184, 77, 0.34);
 }
 
 .primary-btn:hover,
@@ -352,8 +352,8 @@ input {
   gap: 10px;
   padding: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(123, 97, 255, 0.12);
+  background: rgba(16, 24, 50, 0.82);
+  border: 1px solid rgba(169, 186, 255, 0.16);
 }
 
 .tab-btn {
@@ -397,8 +397,8 @@ input {
 .chip {
   padding: 11px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(123, 97, 255, 0.12);
+  background: rgba(20, 30, 59, 0.88);
+  border: 1px solid rgba(169, 186, 255, 0.16);
   color: var(--text);
 }
 
@@ -428,8 +428,8 @@ input {
 .question-card {
   padding: 16px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(248, 244, 255, 0.76));
-  border: 1px solid rgba(123, 97, 255, 0.1);
+  background: linear-gradient(135deg, rgba(20, 30, 59, 0.9), rgba(14, 22, 46, 0.84));
+  border: 1px solid rgba(169, 186, 255, 0.16);
 }
 
 .question-card-head {
@@ -454,7 +454,7 @@ input {
   padding: 10px 8px;
   border-radius: 12px;
   font-size: 0.88rem;
-  background: rgba(244, 240, 255, 0.92);
+  background: rgba(15, 24, 50, 0.95);
   color: var(--muted);
 }
 
